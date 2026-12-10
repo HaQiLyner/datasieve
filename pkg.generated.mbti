@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "HaQiLyner/datasieve"
+
+// Values
+pub fn parse_csv(String) -> Array[Array[String]] raise CsvError
+
+pub fn profile_csv(String) -> CsvProfile raise CsvError
+
+// Errors
+pub suberror CsvError {
+  MalformedQuotes(Int32)
+  MissingHeader
+}
+
+// Types and methods
+pub struct ColumnProfile {
+  name : String
+  empty : Int32
+  present : Int32
+  distinct : Int32
+}
+
+pub struct CsvProfile {
+  rows : Int32
+  malformed_rows : Int32
+  columns : Array[ColumnProfile]
+}
+
+// Type aliases
+
+// Traits
