@@ -41,19 +41,19 @@ pub fn parse_csv(input : String) -> Array[Array[String]] raise CsvError {
   let mut position = 0
   for ch in input {
     position += 1
-    let ignore = skip_lf && ch == '\\n'
+    let ignore = skip_lf && ch == '\n'
     skip_lf = false
     if ignore || (position == 1 && ch.to_int() == 65279) {
       continue
     }
     pending = true
     if state is Quoted {
-      if ch == '\"' {
+      if ch == '"' {
         state = Closed
       } else {
         field.write_char(ch)
       }
-    } else if ch == ',' || ch == '\\r' || ch == '\\n' {
+    } else if ch == ',' || ch == '\r' || ch == '\n' {
       record.push(field.to_string())
       field = StringBuilder()
       state = Start
@@ -61,9 +61,9 @@ pub fn parse_csv(input : String) -> Array[Array[String]] raise CsvError {
         records.push(record)
         record = []
         pending = false
-        skip_lf = ch == '\\r'
+        skip_lf = ch == '\r'
       }
-    } else if ch == '\"' {
+    } else if ch == '"' {
       match state {
         Start => state = Quoted
         Closed => {
@@ -111,7 +111,7 @@ pub fn profile_csv(input : String) -> CsvProfile raise CsvError {
     }
     for j = 0; j < header.length(); j = j + 1 {
       let value = record[j]
-      if value == \"\" {
+      if value == "" {
         empty[j] = empty[j] + 1
       } else {
         values[j][value] = true
