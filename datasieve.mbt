@@ -1,3 +1,6 @@
+// Copyright 2026 HaQiLyner
+// SPDX-License-Identifier: Apache-2.0
+
 ///|
 pub suberror CsvError {
   MalformedQuotes(Int32)

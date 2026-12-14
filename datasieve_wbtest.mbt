@@ -1,3 +1,6 @@
+// Copyright 2026 HaQiLyner
+// SPDX-License-Identifier: Apache-2.0
+
 ///|
 test "quoted values and CRLF" {
   let records = parse_csv("name,note\r\nAda,\"one, two\r\n\"\"three\"\"\"\r\n")
